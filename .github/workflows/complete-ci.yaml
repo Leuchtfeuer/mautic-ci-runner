@@ -138,7 +138,7 @@ jobs:
 
   ai-code-review:
     name: AI Code Review
-    if: ${{ inputs.skipCodeReview == false && needs.determine-reqs.outputs.PR_CREATED == 1 }}
+    if: ${{ inputs.skipCodeReview == false && needs.determine-reqs.outputs.PR_CREATED == 1 && github.event.repository.visibility == 'private' }}
     needs: [ determine-reqs ]
     permissions:
       contents: read
