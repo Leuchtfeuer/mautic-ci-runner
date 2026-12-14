@@ -80,7 +80,7 @@ jobs:
           repository: Leuchtfeuer/mautic-ci-runner
           sparse-checkout: globalSettings
           path: globalSettings
-          ref: run-on-mauitc-7-3
+          #ref: run-on-mauitc-7-3
       - name: Checkout required ci files (2/2)
         uses: actions/checkout@v6
         with:
