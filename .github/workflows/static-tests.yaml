@@ -109,6 +109,7 @@ jobs:
         if: steps.cache-restore-composer.outputs.cache-hit != 'true' && inputs.additionalRequirements != ''
         env:
           ADDITIONAL_REPOSITORIES: ${{ inputs.additionalRepositories }}
+          MAUTIC_VERSION: ${{ inputs.mauticVersion }}
         run: |
           composer install --no-interaction --no-scripts
           if [ -n "$ADDITIONAL_REPOSITORIES" ]; then
@@ -117,6 +118,10 @@ jobs:
               composer config --no-interaction "repositories.additional-$(jq -r '.key' <<< "$entry")" "$(jq -c '.value' <<< "$entry")"
             done
           fi
+          # The composer.json of Mautic 7.0.0 to 7.3.0 gives mautic/core-lib the wrong version 7.0.0-dev.
+          # Composer blocks this version due to security advisories, so set the real Mautic version.
+          # Remove this workaround once the CI uses Mautic 7.3.1 or later.
+          sed -i "s/\"mautic\/core-lib\": \"7.0.0-dev\"/\"mautic\/core-lib\": \"$MAUTIC_VERSION\"/" composer.json
           composer require ${{ inputs.additionalRequirements }} --no-interaction
 
       - name: Run Code Style check
